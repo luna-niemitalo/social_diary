@@ -47,6 +47,9 @@ worth reading whether you use an assistant or not.
   pipeline in `SKILL.md`, the folder and its registries in `folder.md`.
 - `.claude/rules/` holds the project rules, such as how to write the changelog
   and whether a new setting is per character or per account.
+- `docs/external-detections.md` is for authors of *other* addons: how to add
+  a detection of your own to the diary (`GetSocialDiary`, `Core/External.lua`).
+  You do not need the repository for that, only your own addon.
 - `.impeccable.md` describes the look and feel of the book.
 - `Dev/` holds in-game debug tools (`/sd art`, `/sd journey`, `/sd testdata`).
   They load from the repository but are fenced out of releases.

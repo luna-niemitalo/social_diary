@@ -153,6 +153,7 @@ local FILES = {
     "hunter_tames",
     "hunter_tames_ui",
     "kinds",
+    "external",
     "margin_caption",
     "registry",
     "pages",

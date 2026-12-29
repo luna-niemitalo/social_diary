@@ -201,6 +201,12 @@ Core/Custom.lua
 # The player's notes on a run's map (the free card, kept on the visit).
 Core/RunNotes.lua
 Core/JourneyRecap.lua
+# The way in for another addon's detections (GetSocialDiary). After
+# Journey and JourneyRecap, whose registries it performs a consumer's
+# registrations in; the mark's and the icons' it looks up when a consumer
+# registers, which is at that addon's own login, long after the UI and
+# Features/Note/Icons.lua have loaded.
+Core/External.lua
 # A player's choices on Your Diary's pages, keyed by Recap.Key.
 Core/Chosen.lua
 Core/PersonPlate.lua

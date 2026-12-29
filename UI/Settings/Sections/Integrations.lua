@@ -1,6 +1,7 @@
 -- Settings: Integrations (UI/Settings/Page.lua lists the sections; the
 -- controls are UI/Settings/Kit.lua's): the addons it reads from
--- (Core/Bridges), and those it will one day.
+-- (Core/Bridges), those that write detections of their own
+-- (Core/External.lua), and those it will read from one day.
 
 local addonName, ns = ...
 
@@ -47,6 +48,20 @@ local function BuildIntegrations(pane, c)
         self:SetShown(ns.QuestieBridge.Status() == "old")
     end
     page.controls[#page.controls + 1] = page.questieOld
+
+    -- Addons writing detections of their own (Core/External.lua): one
+    -- switch each, so a player can keep an addon and still drop what it
+    -- writes here. Only those that registered are listed, so the block is
+    -- absent for almost everyone. Its heading is the addon's own name,
+    -- which the boundary limited to letters, digits and underscores.
+    for _, one in ipairs(ns.External.Consumers()) do
+        c:Heading(one.consumer)
+        -- Kept under its setting's key, which cannot collide with a field
+        -- of the page's own (questie, deathlog, ...).
+        page[ns.External.SettingKey(one.consumer)] = Kit.Switch(c, L["Write what it notices in my journey"],
+            ns.External.SettingKey(one.consumer), nil, nil,
+            Fmt(L["What it adds: %s."], table.concat(one.labels, ", ")))
+    end
 
     page.deathlog = Placeholder(c, "Deathlog", L["Deathlog installed"],
         L["Adds permadeath notes in Hardcore. Not available until Hardcore is released."])
